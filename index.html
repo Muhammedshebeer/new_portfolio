@@ -796,6 +796,43 @@
                 font-size: 1.55rem;
             }
         }
+
+        /* HAMBURGER TOGGLE BUTTON */
+.nav-toggle {
+    display: none;
+    font-size: 1.7rem;
+    background: transparent;
+    border: none;
+    color: #f9fafb;
+    cursor: pointer;
+}
+
+/* MOBILE NAV */
+@media (max-width: 768px) {
+
+.nav-cta{
+    display:none;
+}
+
+    .nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background: rgba(15,23,42,0.95);
+        padding: 1rem;
+        border-radius: 12px;
+        margin-top: 0.5rem;
+    }
+
+    .nav ul.show {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+}
+
     </style>
 </head>
 <body>
@@ -813,6 +850,9 @@
         <!--                </div>-->
         <!--            </div>-->
         <nav>
+            <button class="nav-toggle" id="navToggle">
+    ☰
+</button>
             <ul>
                 <li><a href="#about" data-scroll class="active">About</a></li>
                 <li><a href="#skills" data-scroll>Skills</a></li>
@@ -1305,6 +1345,14 @@
 
 <!-- SIMPLE JS FOR SMOOTH SCROLL + SCROLL ANIMATIONS -->
 <script>
+    const toggleBtn = document.getElementById("navToggle");
+    const navMenu = document.querySelector(".nav ul");
+
+    toggleBtn.addEventListener("click", () => {
+        navMenu.classList.toggle("show");
+    });
+
+
     document.addEventListener('DOMContentLoaded', function () {
         // Smooth scroll for nav links & footer link
         document.querySelectorAll('a[data-scroll]').forEach(function (link) {
